@@ -7,9 +7,9 @@
   --muted: #655e73;
   --faint: #746c83;
   --line: #e6e1ed;
-  --accent: #5c36ba;
-  --accent-dark: #48259c;
-  --accent-light: #f0e9ff;
+  --accent: #217346;
+  --accent-dark: #185735;
+  --accent-light: #e8f5ed;
   --white: #fff;
 }
 
@@ -149,7 +149,7 @@ textarea { resize: vertical; min-height: 72px; }
   background: var(--accent-light);
   color: var(--accent-dark);
 }
-.ai-button:hover { background: #e9ddff; }
+.ai-button:hover { background: #d5ecde; }
 .sparkle { font-size: 1.15rem; line-height: 1; }
 .ai-button[aria-busy=true] .sparkle { animation: pulse 1s ease-in-out infinite alternate; }
 @keyframes pulse { to { opacity: .35; scale: .75; } }
@@ -260,12 +260,12 @@ button:disabled { cursor: wait; opacity: .66; }
   font-size: .72rem;
   white-space: nowrap;
   font-weight: 600;
-  color: #4c396c;
-  background: #f1ebfb;
+  color: #185735;
+  background: #e8f5ed;
   border-radius: 20px;
   padding: 4px 8px;
 }
-.preview-tag span { width: 5px; height: 5px; border-radius: 50%; background: #8957db; }
+.preview-tag span { width: 5px; height: 5px; border-radius: 50%; background: #217346; }
 .product-preview {
   overflow: hidden;
   background: white;
