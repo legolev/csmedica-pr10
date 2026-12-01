@@ -87,6 +87,11 @@ function hasDocuments(product) {
   return product.documents.length > 0 || product.market.some((card) => card.status === "file");
 }
 
+function displaySku(product) {
+  if (!product.sku.startsWith("PLK-")) return product.sku;
+  return product.market.find((card) => card.marketSku)?.marketSku || "";
+}
+
 function marketplaceCell(product) {
   const cell = element("td", "marketplace-cell");
   if (!product.market.length) {
@@ -126,10 +131,9 @@ function productRow(product) {
   const present = hasDocuments(product);
   const tr = element("tr", productChoice.value === product.sku ? "selected" : "");
   const item = element("td");
-  item.append(
-    element("div", "product-name", product.name),
-    element("div", "product-meta", [product.model, !product.sku.startsWith("PLK-") && product.sku].filter(Boolean).join(" · ")),
-  );
+  item.append(element("div", "product-name", product.name));
+  if (product.model) item.append(element("div", "product-meta", product.model));
+  const skuCell = element("td", "product-sku", displaySku(product) || "—");
   const documentCell = element("td");
   const status = element("span", "doc-status " + (present ? "yes" : "no"));
   const dot = element("span", "dot");
@@ -157,7 +161,7 @@ function productRow(product) {
     productChoice.focus();
   });
   action.append(button);
-  tr.append(item, documentCell, marketplaceCell(product), action);
+  tr.append(item, skuCell, documentCell, marketplaceCell(product), action);
   return tr;
 }
 
@@ -173,7 +177,7 @@ function renderProducts() {
   const visible = products.filter((product) => {
     if (filter === "present" && !hasDocuments(product)) return false;
     if (filter === "missing" && hasDocuments(product)) return false;
-    const lookup = [product.sku, product.model, product.name, ...product.market.map(card => card.name)].join(" ").toLocaleLowerCase("ru");
+    const lookup = [product.sku, displaySku(product), product.model, product.name, ...product.market.map(card => card.name)].join(" ").toLocaleLowerCase("ru");
     return tokens.every((token) => lookup.includes(token));
   });
   tbody.replaceChildren(...visible.map(productRow));

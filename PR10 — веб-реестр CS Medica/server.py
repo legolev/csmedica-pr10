@@ -188,7 +188,8 @@ class RequestHandler(BaseHTTPRequestHandler):
         for row in market_rows:
             card = json.loads(row["snapshot"])
             if not row["active"]:
-                card = {"id": card["id"], "name": card["name"], "status": "inactive"}
+                card = {"id": card["id"], "name": card["name"], "status": "inactive",
+                        "marketSku": card.get("marketSku", "")}
             products[row["sku"]]["market"].append(card)
         self.json(200, list(products.values()))
 
