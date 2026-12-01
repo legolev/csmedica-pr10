@@ -7,9 +7,9 @@
   --muted: #626262;
   --faint: #626262;
   --line: #e7e7e7;
-  --accent: #111111;
-  --accent-dark: #000000;
-  --accent-light: #f0f0f0;
+  --accent: #b91c1c;
+  --accent-dark: #991b1b;
+  --accent-light: #fef2f2;
   --white: #fff;
 }
 
@@ -90,7 +90,7 @@ nav { display: flex; align-items: center; gap: 25px; }
   letter-spacing: .135em;
   margin-bottom: 7px;
 }
-.kicker span { width: 15px; height: 2px; border-radius: 2px; background: #111111; }
+.kicker span { width: 15px; height: 2px; border-radius: 2px; background: var(--accent); }
 h1 { font-size: clamp(2.15rem, 5vw, 3.15rem); line-height: 1.08; letter-spacing: -.06em; font-weight: 760; }
 .intro > p:last-child { margin-top: 9px; color: var(--muted); }
 .workspace { display: grid; grid-template-columns: 1.16fr 1fr; gap: 20px; align-items: stretch; }
@@ -149,7 +149,7 @@ textarea { resize: vertical; min-height: 72px; }
   background: var(--accent-light);
   color: var(--accent-dark);
 }
-.ai-button:hover { background: #eeeeee; }
+.ai-button:hover { background: #fee2e2; }
 .sparkle { font-size: 1.15rem; line-height: 1; }
 .ai-button[aria-busy=true] .sparkle { animation: pulse 1s ease-in-out infinite alternate; }
 @keyframes pulse { to { opacity: .35; scale: .75; } }
@@ -222,7 +222,7 @@ button:disabled { cursor: wait; opacity: .66; }
   width: 17px;
   height: 17px;
   margin: 2px 0 0;
-  accent-color: #111111;
+  accent-color: var(--accent);
   cursor: inherit;
 }
 .document-upload { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 9px; }
@@ -260,12 +260,12 @@ button:disabled { cursor: wait; opacity: .66; }
   font-size: .72rem;
   white-space: nowrap;
   font-weight: 600;
-  color: #525252;
-  background: #f3f3f3;
+  color: var(--accent-dark);
+  background: var(--accent-light);
   border-radius: 20px;
   padding: 4px 8px;
 }
-.preview-tag span { width: 5px; height: 5px; border-radius: 50%; background: #111111; }
+.preview-tag span { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .product-preview {
   overflow: hidden;
   background: white;
