@@ -1,0 +1,16 @@
+{
+  "name": "polka-local",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "mammoth": "1.13.0",
+    "sanitize-html": "2.18.2",
+    "yauzl": "3.4.0"
+  }
+}

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Локальная витрина товаров с генерацией описаний через OpenRouter">
+  <title>Полка — локальная витрина</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="#top" aria-label="Полка, в начало">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        Полка<span class="wordmark-period">.</span>
+      </a>
+      <nav aria-label="Разделы">
+        <a class="nav-link" href="#catalog">Каталог</a>
+        <button class="settings-button" type="button" id="open-settings" aria-label="Настройки OpenRouter">
+          <span class="connection-dot" aria-hidden="true"></span>
+          OpenRouter
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="kicker"><span aria-hidden="true"></span> Локальная витрина</p>
+      <h1 id="page-title">Новый товар</h1>
+      <p>Введите название, сгенерируйте описание и добавьте карточку в каталог.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel editor" aria-labelledby="editor-title">
+        <header class="panel-head">
+          <h2 id="editor-title">Данные товара</h2>
+          <button class="text-button" type="button" id="new-product" hidden>Новая карточка</button>
+        </header>
+        <form id="product-form">
+          <div class="field">
+            <label for="name">Название товара <span class="required" aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" placeholder="Например, керамическая кружка 350 мл" maxlength="120" required autocomplete="off">
+          </div>
+
+          <details class="facts">
+            <summary>Добавить детали для ИИ</summary>
+            <label class="sr-only" for="facts">Детали для ИИ</label>
+            <textarea id="facts" name="facts" rows="2" maxlength="450" placeholder="Материал, цвет, размер и другие известные характеристики"></textarea>
+          </details>
+
+          <div class="field description-field">
+            <label for="description">Описание <span class="required" aria-hidden="true">*</span></label>
+            <textarea id="description" name="description" rows="4" maxlength="3000" required placeholder="Сгенерируйте описание или напишите его сами"></textarea>
+            <button class="ai-button" id="generate" type="button"><span class="sparkle" aria-hidden="true">✦</span> <span id="generate-text">Сгенерировать описание</span></button>
+          </div>
+
+          <div class="optional-fields">
+            <div class="field">
+              <label for="price">Цена <span class="optional">· необязательно</span></label>
+              <div class="price-field">
+                <input id="price" name="price" type="number" inputmode="decimal" min="0" max="999999999" step="0.01" placeholder="0">
+                <span aria-hidden="true">₽</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="photo">Фото <span class="optional">· необязательно</span></label>
+              <div class="upload">
+                <input class="sr-only" id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+                <label for="photo" class="upload-label"><span class="upload-icon" aria-hidden="true"></span><span id="upload-text">Загрузить фото</span></label>
+                <button class="remove-photo" id="remove-photo" type="button" aria-label="Убрать фото" hidden>×</button>
+              </div>
+            </div>
+          </div>
+
+          <fieldset class="documents-field">
+            <legend>Разрешительная документация</legend>
+            <label class="documents-confirmation" for="medical-documents">
+              <input id="medical-documents" name="hasMedicalDocuments" type="checkbox">
+              <span>Подтверждаю наличие медицинских разрешительных документов у товара</span>
+            </label>
+            <div class="document-upload">
+              <div class="upload">
+                <input class="sr-only" id="document-file" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" aria-describedby="document-formats">
+                <label class="upload-label" for="document-file">
+                  <span class="upload-icon" aria-hidden="true"></span>
+                  <span id="document-upload-text">Загрузить документ</span>
+                </label>
+              </div>
+              <p class="help" id="document-formats">PDF, DOCX, JPG или PNG до 20 МБ</p>
+            </div>
+            <div class="document-selection" id="document-selection" hidden>
+              <div id="document-file-details"></div>
+              <button class="text-button" id="remove-document" type="button">Убрать файл</button>
+            </div>
+            <p id="document-status" class="form-status document-message" role="status"></p>
+          </fieldset>
+
+          <div class="form-footer">
+            <button class="primary-button" id="save-product" type="submit">Добавить в каталог</button>
+            <p id="form-status" class="form-status" role="status"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel preview" aria-labelledby="preview-title">
+        <header class="panel-head">
+          <h2 id="preview-title">Предпросмотр</h2>
+          <span class="preview-tag"><span aria-hidden="true"></span> В реальном времени</span>
+        </header>
+        <article class="product-preview">
+          <div class="preview-media">
+            <img id="preview-photo" alt="" hidden>
+            <div id="preview-placeholder" class="photo-placeholder">
+              <div class="photo-tile"><span class="photo-icon" aria-hidden="true"></span></div>
+              <span>Фото товара</span>
+            </div>
+          </div>
+          <div class="preview-content">
+            <p id="preview-price" class="preview-price" hidden></p>
+            <h3 id="preview-name" class="is-placeholder">Название товара</h3>
+            <p id="preview-description" class="preview-description is-placeholder">Здесь появится описание товара.</p>
+            <div class="preview-documents" id="preview-documents" aria-live="polite"></div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <header class="catalog-head">
+        <h2 id="catalog-title">Каталог</h2>
+        <span id="product-count" class="count" hidden></span>
+      </header>
+      <div id="catalog-empty" class="catalog-empty">
+        <span class="empty-icon" aria-hidden="true"></span>
+        <p id="catalog-message">Загружаем каталог…</p>
+      </div>
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form">
+      <header class="dialog-head">
+        <h2 id="settings-title">Настройки OpenRouter</h2>
+        <button class="close-dialog" type="button" id="close-settings" aria-label="Закрыть настройки">×</button>
+      </header>
+      <div class="field">
+        <label for="api-key">Ключ API</label>
+        <input id="api-key" type="password" maxlength="200" placeholder="sk-or-v1-…" autocomplete="off" spellcheck="false">
+        <p id="polka-key-help" class="help">Ключ хранится в памяти до остановки приложения.</p>
+      </div>
+      <div class="field">
+        <label for="model">Модель</label>
+        <input id="model" placeholder="поставщик/модель" maxlength="150" required autocomplete="off" spellcheck="false">
+      </div>
+      <p id="settings-status" class="form-status" role="status"></p>
+      <div class="dialog-actions">
+        <button class="primary-button" id="save-settings" type="submit">Сохранить</button>
+        <button class="text-button" id="clear-key" type="button" hidden>Забыть ключ</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

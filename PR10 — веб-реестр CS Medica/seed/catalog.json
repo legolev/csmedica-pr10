@@ -1,0 +1,57 @@
+[
+  {
+    "sku": "CS-DMO-001",
+    "model": "Pressa D10",
+    "name": "Автоматический тонометр",
+    "document": "CS-DMO-001_DEMO-RU-001.docx"
+  },
+  {
+    "sku": "CS-DMO-002",
+    "model": "Oxyra D20",
+    "name": "Пальчиковый пульсоксиметр",
+    "document": "CS-DMO-002_DEMO-RU-002.docx"
+  },
+  {
+    "sku": "CS-DMO-003",
+    "model": "Therma D30",
+    "name": "Бесконтактный термометр",
+    "document": "CS-DMO-003_DEMO-RU-003.docx"
+  },
+  {
+    "sku": "CS-DMO-004",
+    "model": "Aeroza D40",
+    "name": "Компрессорный небулайзер",
+    "document": "CS-DMO-004_DEMO-RU-004.docx"
+  },
+  {
+    "sku": "CS-DMO-005",
+    "model": "Cardia D50",
+    "name": "Портативный электрокардиограф",
+    "document": "CS-DMO-005_DEMO-RU-005.docx"
+  },
+  {
+    "sku": "CS-DMO-006",
+    "model": "Pressa D15",
+    "name": "Запястный тонометр"
+  },
+  {
+    "sku": "CS-DMO-007",
+    "model": "Aeroza D45",
+    "name": "Сетчатый небулайзер"
+  },
+  {
+    "sku": "CS-DMO-008",
+    "model": "Therma D35",
+    "name": "Электронный контактный термометр"
+  },
+  {
+    "sku": "CS-DMO-009",
+    "model": "Spirova D60",
+    "name": "Портативный спирометр"
+  },
+  {
+    "sku": "CS-DMO-010",
+    "model": "Glucora D70",
+    "name": "Глюкометр"
+  }
+]
