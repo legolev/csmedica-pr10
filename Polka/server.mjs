@@ -196,7 +196,12 @@ async function listProducts() {
     .filter(file => /^[0-9a-f-]{36}\.json$/.test(file))
     .map(async file => {
       const product = JSON.parse(await readFile(resolve(dataDir, file), 'utf8'));
-      return { ...product, hasMedicalDocuments: Boolean(product.document) || product.hasMedicalDocuments === true };
+      return {
+        ...product,
+        color: product.color ?? '',
+        sku: product.sku ?? '',
+        hasMedicalDocuments: Boolean(product.document) || product.hasMedicalDocuments === true,
+      };
     }));
   return records.sort((left, right) => right.updatedAt.localeCompare(left.updatedAt));
 }
@@ -234,6 +239,8 @@ async function writeProduct(input, file, id, isUpdate, attachOnly = false) {
   }
   const name = productName(input.name);
   const description = field(input.description, 3000, 'Описание');
+  const color = input.color === undefined ? existing?.color ?? '' : field(input.color, 120, 'Цвет');
+  const sku = input.sku === undefined ? existing?.sku ?? '' : field(input.sku, 120, 'Артикул');
   const facts = field(input.facts, 450, 'Детали для ИИ');
   const image = field(input.image, 650_000, 'Фото');
   const price = input.price;
@@ -261,7 +268,7 @@ async function writeProduct(input, file, id, isUpdate, attachOnly = false) {
   const hasMedicalDocuments = Boolean(document)
     || (documentConfirmation ?? (!input.removeDocument && existing?.hasMedicalDocuments === true));
   const product = {
-    id, name, description, price, facts, image, hasMedicalDocuments, document,
+    id, name, color, sku, description, price, facts, image, hasMedicalDocuments, document,
     createdAt: existing?.createdAt ?? timestamp,
     updatedAt: timestamp,
   };
@@ -362,8 +369,8 @@ const server = createServer(async (req, res) => {
       const products = await listProducts();
       const view = new URL(req.url, address).searchParams.get('view');
       if (view !== 'registry') return respond(res, 200, products);
-      return respond(res, 200, products.map(({ id, name, description, facts, sku, model, hasMedicalDocuments, document }) =>
-        ({ id, name, description, facts, sku, model, hasMedicalDocuments, document })));
+      return respond(res, 200, products.map(({ id, name, color, description, facts, sku, model, hasMedicalDocuments, document }) =>
+        ({ id, name, color, description, facts, sku, model, hasMedicalDocuments, document })));
     }
     if (req.method === 'POST' && path === '/api/settings') return respond(res, 200, updateSettings(await readJson(req)));
     if (req.method === 'POST' && path === '/api/generate') return respond(res, 200, await generate(await readJson(req), req.headers['x-openrouter-key']));

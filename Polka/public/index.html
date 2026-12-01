@@ -44,6 +44,17 @@
             <input id="name" name="name" type="text" placeholder="Например, керамическая кружка 350 мл" maxlength="120" required autocomplete="off">
           </div>
 
+          <div class="optional-fields">
+            <div class="field">
+              <label for="color">Цвет <span class="optional">· необязательно</span></label>
+              <input id="color" name="color" type="text" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="sku">Артикул <span class="optional">· необязательно</span></label>
+              <input id="sku" name="sku" type="text" maxlength="120" spellcheck="false">
+            </div>
+          </div>
+
           <details class="facts">
             <summary>Добавить детали для ИИ</summary>
             <label class="sr-only" for="facts">Детали для ИИ</label>
@@ -120,6 +131,7 @@
           <div class="preview-content">
             <p id="preview-price" class="preview-price" hidden></p>
             <h3 id="preview-name" class="is-placeholder">Название товара</h3>
+            <dl id="preview-details" class="product-details" hidden></dl>
             <p id="preview-description" class="preview-description is-placeholder">Здесь появится описание товара.</p>
             <div class="preview-documents" id="preview-documents" aria-live="polite"></div>
           </div>

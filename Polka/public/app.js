@@ -1,6 +1,8 @@
 const $ = id => document.getElementById(id);
 const productForm = $('product-form');
 const nameInput = $('name');
+const colorInput = $('color');
+const skuInput = $('sku');
 const factsInput = $('facts');
 const descriptionInput = $('description');
 const priceInput = $('price');
@@ -64,7 +66,7 @@ function setStatus(id, message = '', isError = false) {
 
 function setBusy(action) {
   busy = action;
-  for (const input of [nameInput, factsInput, descriptionInput, priceInput]) {
+  for (const input of [nameInput, colorInput, skuInput, factsInput, descriptionInput, priceInput]) {
     input.readOnly = action === 'generate' || action === 'save';
   }
   for (const button of [newButton, generateButton, saveButton, photoInput, $('remove-photo'), documentFileInput, removeDocumentButton]) {
@@ -134,6 +136,7 @@ function renderPreview() {
   previewDescription.textContent = description || 'Здесь появится описание товара.';
   previewName.classList.toggle('is-placeholder', !name);
   previewDescription.classList.toggle('is-placeholder', !description);
+  renderProductDetails($('preview-details'), { color: colorInput.value.trim(), sku: skuInput.value.trim() });
   const price = $('preview-price');
   const amount = priceInput.valueAsNumber;
   price.hidden = !Number.isFinite(amount) || amount < 0;
@@ -155,6 +158,8 @@ function openProduct(product) {
   if (busy) return;
   editingId = product?.id || null;
   nameInput.value = product?.name || '';
+  colorInput.value = product?.color ?? '';
+  skuInput.value = product?.sku ?? '';
   descriptionInput.value = product?.description || '';
   factsInput.value = product?.facts || '';
   factsInput.closest('details').open = Boolean(factsInput.value);
@@ -177,6 +182,14 @@ function element(tag, className, content) {
   if (className) result.className = className;
   if (content !== undefined) result.textContent = content;
   return result;
+}
+
+function renderProductDetails(details, { color, sku }) {
+  const entries = [];
+  if (color) entries.push(element('dt', '', 'Цвет'), element('dd', '', color));
+  if (sku) entries.push(element('dt', '', 'Артикул'), element('dd', '', sku));
+  details.replaceChildren(...entries);
+  details.hidden = entries.length === 0;
 }
 
 function documentStatus(confirmed) {
@@ -291,7 +304,9 @@ function renderCatalog() {
     }
     const content = element('div', 'catalog-card-content');
     if (product.price !== null) content.append(element('p', 'catalog-card-price', rubles.format(product.price)));
-    content.append(element('h3', '', product.name), element('p', 'catalog-card-description', product.description));
+    const details = element('dl', 'product-details');
+    renderProductDetails(details, product);
+    content.append(element('h3', '', product.name), details, element('p', 'catalog-card-description', product.description));
     content.append(documentStatus(product.hasMedicalDocuments === true));
     if (product.document) content.append(documentLinks(product.document, product.id));
     const edit = element('button', 'text-button', 'Редактировать');
@@ -347,6 +362,8 @@ async function saveProduct(event) {
   try {
     const data = {
       name,
+      color: colorInput.value,
+      sku: skuInput.value,
       description,
       facts: factsInput.value,
       price: priceInput.value ? priceInput.valueAsNumber : null,
@@ -410,7 +427,7 @@ async function loadPhoto() {
   }
 }
 
-for (const input of [nameInput, descriptionInput, priceInput]) input.addEventListener('input', renderPreview);
+for (const input of [nameInput, colorInput, skuInput, descriptionInput, priceInput]) input.addEventListener('input', renderPreview);
 medicalDocumentsInput.addEventListener('change', () => {
   manualDocumentConfirmation = medicalDocumentsInput.checked;
   renderDocumentPreview();
